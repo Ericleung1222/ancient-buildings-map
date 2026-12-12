@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>East Asian Timber Architecture — V1.5</title>
+<meta charset="utf-8"><meta name="application-version" content="2.9"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>East Asian Timber Architecture — V2.9</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#f5f7fb;--surface:#fff;--surface2:#f1f4f8;--text:#101828;--muted:#667085;--line:#e2e6ed;--accent:#2563eb;--shadow:0 10px 30px rgba(16,24,40,.09);--radius:12px}
@@ -21,7 +21,7 @@ input{background:var(--surface);color:var(--text);border:1px solid var(--line);b
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:18px;padding:5px 9px;font-size:11px}.chip.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent)}
 details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:hidden}summary{padding:8px 10px;background:var(--surface2);cursor:pointer;font-weight:650;font-size:11px}.inside{padding:9px}
 .countline{font-size:10px;color:var(--muted);margin-bottom:7px}.mode-ui{display:inline-flex;gap:3px;margin-left:7px;vertical-align:middle}.mode-ui button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 6px;font-size:9px}.mode-ui button.active{background:var(--accent);border-color:var(--accent);color:#fff}.section-title{display:flex;align-items:center;justify-content:space-between}.section-title h3{margin:0}.emptyopt{color:var(--muted);font-size:11px;padding:5px}
-.card{border-bottom:1px solid var(--line);padding:15px 16px;scroll-margin-top:54px;transition:.15s}.result-pager{padding:10px 12px;border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:7px;background:var(--surface);position:sticky;bottom:0;z-index:4}.result-pager button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:7px;padding:5px 9px;font-size:10px}.result-pager button:disabled{opacity:.45;cursor:default}.result-pager span{font-size:10px;color:var(--muted);min-width:80px;text-align:center}.card:hover,.card.open{background:color-mix(in srgb,var(--surface2) 70%,var(--surface))}
+.card{border-bottom:1px solid var(--line);padding:15px 16px;scroll-margin-top:54px;transition:.15s}.card:hover,.card.open{background:color-mix(in srgb,var(--surface2) 70%,var(--surface))}
 .cardhead{display:flex;gap:9px}.marker-dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;border:1px solid rgba(0,0,0,.25)}.title{font-size:14px;font-weight:700}.meta{color:var(--muted);font-size:11px;margin-top:3px}.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.tag{font-size:10px;padding:3px 6px;background:var(--surface2);border:1px solid var(--line);border-radius:5px;color:var(--muted)}
 .expand{display:none;border-top:1px dashed var(--line);margin-top:13px;padding-top:12px}.card.open .expand{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.field{background:var(--surface2);padding:8px 9px;border-radius:7px}.field b{display:block;color:var(--muted);font-size:9px;letter-spacing:.07em;margin-bottom:3px}.field span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.field.wide{grid-column:1/-1}.field.wide span{white-space:normal;overflow:visible}
 .result-section{margin-top:13px}.result-section:first-child{margin-top:0}.result-section-title{font-size:9px;letter-spacing:.13em;color:var(--muted);font-weight:800;margin:0 0 7px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.result-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.result-grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}.result-value{background:var(--surface2);padding:8px 9px;border-radius:7px;min-width:0}.result-value b{display:block;color:var(--muted);font-size:9px;letter-spacing:.05em;margin-bottom:3px}.result-value span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.result-value.wide{grid-column:1/-1}.result-value.wide span{white-space:normal;overflow:visible;overflow-wrap:anywhere}.result-location .result-value{background:transparent;border:1px solid var(--line)}.result-header-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.result-header-tags .tag{background:var(--surface2)}.result-empty{color:var(--muted);font-size:11px;padding:3px 0}
@@ -36,11 +36,50 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 .filter-pop{position:fixed;z-index:3000;width:280px;max-height:420px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:10px}.filter-pop .pophead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:11px}.filter-pop input{width:100%;margin:8px 0}.opts{max-height:270px;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 0}.opt{display:flex;gap:7px;align-items:center;padding:5px 4px;font-size:11px}.opt:hover{background:var(--surface2)}.opt input{width:auto;margin:0}.popactions{display:flex;gap:6px;margin-top:8px}.popactions button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:7px;padding:6px 8px;font-size:10px}.popactions .apply{background:var(--accent);color:#fff;border-color:var(--accent)}
 .resize{position:fixed;top:64px;bottom:0;width:7px;cursor:col-resize;z-index:16}.resize.left{left:calc(var(--filter,310px) - 3px)}.resize.mid{left:calc(var(--filter,310px) + var(--results,450px) - 3px)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--text)}.leaflet-control-zoom a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)!important}.leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--muted)}
+
+/* V2.0 — Apple-inspired system typography, restrained hierarchy and rounded surfaces */
+:root{--bg:#f5f5f7;--surface:#fff;--surface2:#f2f2f7;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#0071e3;--shadow:0 8px 28px rgba(0,0,0,.07);--radius:16px}
+:root[data-theme=dark]{--bg:#111113;--surface:#1c1c1e;--surface2:#2c2c2e;--text:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--shadow:0 12px 34px rgba(0,0,0,.32)}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI","Noto Sans TC",sans-serif;letter-spacing:-.01em}
+.top{height:68px;padding:0 24px;gap:30px;box-shadow:0 1px 0 var(--line)}
+.brand{font-size:13px;letter-spacing:.045em}.brand small{font-size:9px;letter-spacing:.12em}
+.nav button{border-radius:999px;padding:9px 15px;font-weight:600}
+.theme,.panel-toggle,.chip,.action,.maptools,.legend,.filter-pop{border-radius:14px}
+.layout{height:calc(100% - 68px)}.panelhead{height:58px;padding:0 18px}
+.section{padding:17px 18px}.section h3,.kicker{font-size:10px;letter-spacing:.12em;font-weight:750}
+input{border-radius:12px;padding:10px 12px}
+details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radius:12px;font-size:12px}
+.inside{padding:11px}.chip{padding:7px 11px;font-size:11px}
+.card{padding:14px 16px;border-bottom:0;margin:7px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.025)}
+.card:hover,.card.open{background:var(--surface);border-color:color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:0 5px 18px rgba(0,0,0,.055)}
+.title{font-size:14px;font-weight:680;letter-spacing:-.02em}.meta{display:none}
+.tag{border-radius:999px;padding:4px 8px}.result-value,.field{border-radius:11px;padding:10px 11px}
+.action{border-radius:999px;padding:8px 12px}.action.primary{background:var(--accent)}
+.maptools{padding:7px;gap:5px;flex-wrap:wrap;max-width:calc(100% - 24px)}.maptools button{border-radius:999px;padding:8px 11px;font-size:11px}
+.legend{border-radius:16px;padding:13px}.panel-toggle{border-radius:999px;padding:7px 12px}
+.result-toolbar{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);position:sticky;top:58px;background:var(--surface);z-index:4}
+.result-toolbar button,.maptools button{font-weight:600}
+.result-toolbar button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:7px 11px;font-size:10px}
+.result-toolbar button:hover{border-color:var(--accent)}
+.card{position:absolute;left:0;right:0;margin:0 10px}
+#results{position:relative;width:100%;min-height:100px}
+.result-panel-content{position:relative}
+.card-select{border:0;background:transparent;color:var(--muted);padding:5px;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
+.card-select.visible{color:#16834a}.card-select.hidden{color:var(--muted);opacity:.55}
+.cardhead{align-items:flex-start}.cardhead>div{min-width:0;flex:1}
+.result-header-tags{margin-top:8px}.expand{border-top:1px solid var(--line)}
+.map-label-tooltip{background:transparent;border:0;box-shadow:none;padding:0;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;-webkit-text-stroke:2.6px #263238;paint-order:stroke fill;text-shadow:0 1px 3px rgba(0,0,0,.9)}.map-label-tooltip:before{display:none}.building-label-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:450;pointer-events:none}
+.gis-marker{cursor:pointer}
+.active-filter-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.active-filter-summary .chip{font-size:10px;padding:5px 9px}
+.boundary-note{font-size:9px;color:var(--muted);padding:5px 10px;max-width:230px}
+@media(max-width:1100px){.layout{grid-template-columns:260px 380px minmax(360px,1fr)}.brand{font-size:11px}}
+
 </style>
 </head>
 <body>
 <header class="top">
-<div class="brand">EAST ASIAN TIMBER ARCHITECTURE<small>GIS + DATABASE EXPLORER · V1.6</small></div>
+<div class="brand">EAST ASIAN TIMBER ARCHITECTURE<small>GIS + DATABASE EXPLORER · V2.9</small></div>
 <nav class="nav"><button id="navExplorer" class="active">EXPLORER</button><button id="navData">DATABASE</button></nav>
 <div class="topright"><span id="recordCount"></span><button id="themeBtn" class="theme">☾ Dark</button></div>
 </header>
@@ -48,11 +87,11 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 <main id="explorer" class="layout"><div id="loadingState" class="loading-state">載入研究資料中…</div>
 <aside class="panel filters-panel">
 <div class="panelhead"><span class="kicker">Filters</span><span style="display:flex;gap:7px;align-items:center"><button id="toggleFilters" class="panel-toggle">Hide</button><button id="clear" class="chip">Reset</button></span></div>
-<div class="section"><h3>SEARCH</h3><div class="search"><input id="q" placeholder="Search name, ID, address, notes..."></div></div>
+<div class="section"><h3>SEARCH</h3><div class="search"><input id="q" placeholder="Search name, ID, address, notes..."></div><div id="activeFilters" class="active-filter-summary"></div></div>
 
 <div class="section"><h3>LOCATION</h3>
-<details open><summary>Main Regions <span class="summary-mode" data-mode-slot="plate"></span></summary><div class="inside"><div class="countline" id="plateAvail"></div><div class="chips" id="plateChips"></div></div></details>
-<details open><summary>Country <span class="summary-mode" data-mode-slot="country"></span></summary><div class="inside"><div class="countline" id="countryAvail"></div><div class="chips" id="countryChips"></div></div></details>
+<details><summary>Main Regions <span class="summary-mode" data-mode-slot="plate"></span></summary><div class="inside"><div class="countline" id="plateAvail"></div><div class="chips" id="plateChips"></div></div></details>
+<details><summary>Country <span class="summary-mode" data-mode-slot="country"></span></summary><div class="inside"><div class="countline" id="countryAvail"></div><div class="chips" id="countryChips"></div></div></details>
 <details><summary>Region <span class="summary-mode" data-mode-slot="region"></span></summary><div class="inside"><div class="countline" id="regionAvail"></div><div class="chips" id="regionChips"></div></div></details>
 </div>
 
@@ -64,23 +103,24 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 </div>
 
 <div class="section"><h3>SITE & FUNCTION</h3>
-<details open><summary>Function · Main · multi-select <span class="summary-mode" data-mode-slot="function_main"></span></summary><div class="inside" id="functionMainChips"></div></details>
+<details><summary>Function · Main · multi-select <span class="summary-mode" data-mode-slot="function_main"></span></summary><div class="inside" id="functionMainChips"></div></details>
 <details><summary>Site Function · multi-select <span class="summary-mode" data-mode-slot="site_function"></span></summary><div class="inside" id="siteChips"></div></details>
 <details><summary>Building Role · multi-select <span class="summary-mode" data-mode-slot="building_role"></span></summary><div class="inside" id="roleChips"></div></details>
 <div style="height:8px"></div><input id="religionInput" style="width:100%" placeholder="Religion — text search">
 </div>
 
 <div class="section"><h3>ARCHITECTURAL TYPE</h3>
-<details open><summary>Type · Main · multi-select <span class="summary-mode" data-mode-slot="type_main"></span></summary><div class="inside" id="typeMainChips"></div></details>
+<details><summary>Type · Main · multi-select <span class="summary-mode" data-mode-slot="type_main"></span></summary><div class="inside" id="typeMainChips"></div></details>
 <details><summary>Type · Sub · multi-select <span class="summary-mode" data-mode-slot="type_sub"></span></summary><div class="inside" id="typeSubChips"></div></details>
 <details><summary>Roof Type · multi-select <span class="summary-mode" data-mode-slot="roof_type"></span></summary><div class="inside" id="roofChips"></div></details>
 </div>
 
 <div class="section"><h3>ROOF / STRUCTURE</h3>
-<details open><summary>Material · multi-select <span class="summary-mode" data-mode-slot="material"></span></summary><div class="inside" id="materialChips"></div></details>
+<details><summary>Material · multi-select <span class="summary-mode" data-mode-slot="material"></span></summary><div class="inside" id="materialChips"></div></details>
 <details><summary>Structure · multi-select <span class="summary-mode" data-mode-slot="structure"></span></summary><div class="inside" id="structureChips"></div></details>
 </div>
 
+<div class="section"><div class="section-title"><h3>規模</h3><span data-mode-slot="scale"></span></div><div class="chips" id="scaleChips"></div></div>
 <div class="section"><h3>DIMENSIONS</h3>
 <div class="row"><input id="eavesMin" type="number" step="1" placeholder="出檐數 ≥"><input id="eavesMax" type="number" step="1" placeholder="出檐數 ≤"></div>
 <div style="height:7px"></div><div class="row"><input id="baysMin" type="number" step="1" placeholder="開間數 ≥"><input id="baysMax" type="number" step="1" placeholder="開間數 ≤"></div>
@@ -89,16 +129,16 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 <div style="height:7px"></div><div class="row"><input id="lengthMin" type="number" step="0.01" placeholder="長 ≥"><input id="lengthMax" type="number" step="0.01" placeholder="長 ≤"></div>
 <div style="height:7px"></div><div class="row"><input id="heightMin" type="number" step="0.01" placeholder="高 ≥"><input id="heightMax" type="number" step="0.01" placeholder="高 ≤"></div>
 </div>
-<div class="section"><div class="section-title"><h3>規模</h3><span data-mode-slot="scale"></span></div><div class="chips" id="scaleChips"></div></div>
+
 </aside>
 
 <section class="panel results-panel">
-<div class="panelhead"><span class="kicker">Results</span><span style="display:flex;align-items:center;gap:8px"><span id="resultCount" class="count"></span><button id="toggleResults" class="panel-toggle">Hide</button></span></div><div id="results"></div><div id="resultPager" class="result-pager"></div>
+<div class="panelhead"><span class="kicker">Results</span><span style="display:flex;align-items:center;gap:8px"><span id="resultCount" class="count"></span><button id="toggleResults" class="panel-toggle">Hide</button></span></div><div class="result-toolbar"><button id="resultShowAll">Show all</button><button id="resultHideAll">Hide all</button><span style="margin-left:auto;font-size:10px;color:var(--muted)">Map visibility</span></div><div id="results"></div>
 </section>
 
 <section class="mapwrap"><div id="map" class="map"></div>
-<div class="maptools"><button id="osmBtn" class="active">OpenStreetMap</button><button id="googleBtn">Google Satellite</button><button id="showResults" class="show-results">Show Results</button><button id="showFilters" class="show-filters">Show Filters</button></div>
-<div class="legend"><h4>CENTURY · 0.5-CENTURY BINS</h4><div class="gradient"></div><div id="legendBins" class="legend-bins"></div><div style="font-size:9px;color:var(--muted);margin-top:6px">Each color represents one half-century from 7th century onward; buildings without half-century data are shown in black.</div></div>
+<div class="maptools"><button id="osmBtn" class="active">OpenStreetMap</button><button id="googleBtn">Google Satellite</button><button id="buildingNamesBtn" title="Show all building names" aria-label="Show all building names" aria-pressed="false">Names</button><button id="showResults" class="show-results">Show Results</button><button id="showFilters" class="show-filters">Show Filters</button></div>
+<div class="legend"><h4>CENTURY · 0.5-CENTURY BINS</h4><div class="gradient"></div><div id="legendBins" class="legend-bins"></div><div style="font-size:9px;color:var(--muted);margin-top:6px">Each color represents one half-century; buildings without half-century data are shown in black.</div></div>
 </section>
 </main>
 
@@ -112,8 +152,9 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const APP_VERSION="V1.6";
-let DATA=[],EXPLORER=[],filtered=[],gisMap=null,osmLayer=null,googleLayer=null,markerLayer=null,markers=[],markerCache=new Map(),openedId=null,activeMap="osm",resultPage=1,resultPageSize=80;
+const APP_VERSION="V2.9";
+let DATA=[],EXPLORER=[],filtered=[],gisMap=null,osmLayer=null,googleLayer=null,markerLayer=null,markers=[],markerCache=new Map(),openedId=null,activeMap="osm";
+let buildingNamesEnabled=false,buildingLabelCanvas=null,buildingLabelCtx=null,buildingLabelFrame=0;
 const F={plate:new Set(),country:new Set(),region:new Set(),regime:new Set(),function_main:new Set(),site_function:new Set(),building_role:new Set(),type_main:new Set(),type_sub:new Set(),roof_type:new Set(),material:new Set(),structure:new Set(),scale:new Set()};
 const FM=Object.fromEntries(Object.keys(F).map(k=>[k,"include"]));
 const $=id=>document.getElementById(id);
@@ -181,13 +222,43 @@ function renderAllGroups(){
  renderGroup("functionMainChips","function_main",50);renderGroup("siteChips","site_function",100);renderGroup("roleChips","building_role",100);
  renderGroup("typeMainChips","type_main",100);renderGroup("typeSubChips","type_sub",120);
  renderGroup("roofChips","roof_type",50);renderGroup("materialChips","material",50);renderGroup("structureChips","structure",100);renderGroup("scaleChips","scale",50);
- document.querySelectorAll("[data-mode-slot]").forEach(slot=>slot.innerHTML=modeUI(slot.dataset.modeSlot));bindModeUI();
+ document.querySelectorAll("[data-mode-slot]").forEach(slot=>{
+  slot.innerHTML=modeUI(slot.dataset.modeSlot);
+  if(slot.classList.contains("summary-mode")){
+    const inside=slot.closest("details")?.querySelector(".inside");
+    if(inside)inside.prepend(slot);
+  }
+ });bindModeUI();
 }
+
+const hiddenBuildingIds=new Set();
+try{JSON.parse(localStorage.getItem('eta-v2-hidden-markers')||'[]').forEach(id=>hiddenBuildingIds.add(String(id)))}catch(e){}
+function saveVisibility(){try{localStorage.setItem('eta-v2-hidden-markers',JSON.stringify([...hiddenBuildingIds]))}catch(e){}}
+function syncVisibilityButtons(id){
+ const key=String(id);
+ document.querySelectorAll(`.card[data-id="${CSS.escape(key)}"] .card-select`).forEach(btn=>{
+  const shown=!hiddenBuildingIds.has(key);
+  btn.classList.toggle("visible",shown);btn.classList.toggle("hidden",!shown);
+  btn.textContent=shown?"◉":"○";
+  btn.title=shown?"Hide marker":"Show marker";
+  btn.setAttribute("aria-label",shown?"Hide GIS marker":"Show GIS marker");
+ });
+}
+function toggleBuildingVisibility(id){
+ const key=String(id);
+ if(hiddenBuildingIds.has(key))hiddenBuildingIds.delete(key);else hiddenBuildingIds.add(key);
+ saveVisibility();
+ renderMarkers();
+ syncVisibilityButtons(key);
+}
+function setVisibleFor(records,visible){records.forEach(d=>visible?hiddenBuildingIds.delete(String(d.id)):hiddenBuildingIds.add(String(d.id)));saveVisibility();renderMarkers();renderResults()}
+function renderActiveFilters(){const el=$("activeFilters");if(!el)return;const parts=[];for(const k of Object.keys(F))for(const v of F[k])parts.push({k,v});const q=$("q")?.value.trim();if(q)parts.push({k:'search',v:q});el.innerHTML=parts.slice(0,12).map(x=>`<button class="chip selected" data-remove="${esc(x.k)}" data-value="${esc(x.v)}">${esc(x.v)} ×</button>`).join('');el.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const k=b.dataset.remove;if(k==='search')$("q").value='';else F[k]?.delete(b.dataset.value);apply()})}
 function apply(){
- filtered=EXPLORER.filter(d=>matches(d));
- resultPage=1;
+ filtered=EXPLORER.filter(d=>matches(d)).sort(earlier);
+ resultHeights=[];
  $("resultCount").textContent=filtered.length.toLocaleString()+" records";
  renderAllGroups();
+ renderActiveFilters();
  renderResults();
  renderMarkers();
 }
@@ -203,7 +274,7 @@ function resultDetails(d){
    resultField("Main Region",d.plate),resultField("Country",d.country),resultField("Region",d.region),resultField("Address",d.address,true)
  ].join("");
  const dating=[
-   resultField("Century · half",d.century),resultField("Year",d.year),resultField("Start Year",d.start_year),resultField("Regime",d.regime),resultField("Era",d.era)
+   resultField("Century · half",d.century),resultField("Year",d.year),resultField("Dating assessment",d.dating_assessment),resultField("Regime",d.regime),resultField("Era",d.era)
  ].join("");
  const functionBlock=[
    resultField("Function · Main",d.function_main),resultField("Site Function",d.site_function),resultField("Building Role",d.building_role),resultField("Religion",d.religion),resultField("Scale",d.scale)
@@ -222,39 +293,122 @@ function resultDetails(d){
    +resultSection("DIMENSIONS",`<div class="result-grid three">${dims}</div>`)
    +resultSection("EXISTING",`<div class="result-grid">${existing}</div>`);
 }
-function renderResults(targetId=null){
- const totalPages=Math.max(1,Math.ceil(filtered.length/resultPageSize));
- if(targetId!=null){const idx=filtered.findIndex(x=>String(x.id)===String(targetId));if(idx>=0)resultPage=Math.floor(idx/resultPageSize)+1}
- resultPage=Math.min(Math.max(1,resultPage),totalPages);
- const rows=filtered.slice((resultPage-1)*resultPageSize,resultPage*resultPageSize);
- $("results").innerHTML=rows.map(d=>{
-   const centuryTag=d.century!=null?`C${esc(d.century)}`:"No half-century";
-   const yearTag=d.year!=null?esc(d.year):"";
-   const quick=[d.function_main,d.type_main,d.roof_type,d.material].filter(Boolean);
-   const dimensions=[
-     numericValue(d,"floors","樓層數")!=null?`Floors ${esc(numericValue(d,"floors","樓層數"))}`:"",
-     d.bays!=null&&d.bays!==""?`Bays ${esc(d.bays)}`:"",
-     d.eaves!=null&&d.eaves!==""?`Eaves ${esc(d.eaves)}`:"",
-     numericValue(d,"jumps","出跳")!=null?`Brackets ${esc(numericValue(d,"jumps","出跳"))}`:""
-   ].filter(Boolean);
-   return `<article class="card ${openedId===d.id?"open":""}" data-id="${esc(d.id)}">
-     <div class="cardhead"><span class="marker-dot" style="background:${colorForCentury(d.century)}"></span><div><div class="title">${esc(d.name||"Untitled building")}</div><div class="meta">${esc(d.id||"")} · ${esc(d.plate||"—")} · ${esc(d.country||"—")}${d.region?" · "+esc(d.region):""}</div></div></div>
-     <div class="result-header-tags">${[centuryTag,yearTag,d.condition,...quick,...dimensions].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
-     <div class="expand">${resultDetails(d)}<div class="actionrow"><button class="action primary" onclick="event.stopPropagation();focusMap('${esc(d.id)}')">Zoom on GIS</button></div></div>
-   </article>`;
- }).join("")||'<div style="padding:24px;color:var(--muted)">No matching records.</div>';
- $("resultPager").innerHTML=totalPages>1?`<button id="resultPrev" ${resultPage===1?"disabled":""}>←</button><span>Page ${resultPage} / ${totalPages}</span><button id="resultNext" ${resultPage===totalPages?"disabled":""}>→</button>`:"";
- if($("resultPrev"))$("resultPrev").onclick=()=>{if(resultPage>1){resultPage--;openedId=null;renderResults()}};
- if($("resultNext"))$("resultNext").onclick=()=>{if(resultPage<totalPages){resultPage++;openedId=null;renderResults()}};
- $("results").querySelectorAll(".card").forEach(c=>c.onclick=()=>openResult(c.dataset.id));
+let resultHeights=[],resultOffsets=[0],resultRenderFrame=0;
+const RESULT_ESTIMATE=112,RESULT_OVERSCAN=8;
+function rebuildResultOffsets(){
+ resultOffsets=new Array(filtered.length+1);resultOffsets[0]=0;
+ for(let i=0;i<filtered.length;i++)resultOffsets[i+1]=resultOffsets[i]+(resultHeights[i]||RESULT_ESTIMATE);
 }
-function openResult(id){
- const d=EXPLORER.find(x=>String(x.id)===String(id));if(!d)return;
- openedId=d.id;renderResults(d.id);
- setTimeout(()=>{const card=document.querySelector(`.card[data-id="${CSS.escape(String(d.id))}"]`),panel=document.querySelector(".results-panel"),head=panel?.querySelector(".panelhead");if(card&&panel){const panelRect=panel.getBoundingClientRect(),cardRect=card.getBoundingClientRect(),headH=head?.getBoundingClientRect().height||54;const delta=cardRect.top-(panelRect.top+headH);panel.scrollTo({top:panel.scrollTop+delta,behavior:"smooth"})}},30);
+function resultIndexAt(y){let lo=0,hi=filtered.length;while(lo<hi){const mid=(lo+hi)>>1;if(resultOffsets[mid+1]<y)lo=mid+1;else hi=mid}return Math.min(lo,Math.max(0,filtered.length-1))}
+function resultCardHTML(d,i){
+ const centuryTag=d.century!=null?`C${esc(d.century)}`:"No century data";
+ const dating=d.dating_assessment?`Dating: ${esc(d.dating_assessment)}`:"";
+ const quick=[d.country,d.function_main,d.type_main,d.roof_type].filter(Boolean);
+ const dimensions=[numericValue(d,"floors","樓層數")!=null?`Floors ${esc(numericValue(d,"floors","樓層數"))}`:"",d.bays!=null&&d.bays!==""?`Bays ${esc(d.bays)}`:"",d.eaves!=null&&d.eaves!==""?`Eaves ${esc(d.eaves)}`:""].filter(Boolean);
+ const shown=!hiddenBuildingIds.has(String(d.id));
+ return `<article class="card ${openedId===d.id?"open":""}" data-id="${esc(d.id)}" data-index="${i}" style="top:${resultOffsets[i]}px">
+  <div class="cardhead"><span class="marker-dot" style="background:${colorForCentury(d.century)}"></span><div><div class="title">${esc(d.name||"Untitled building")}</div><div class="result-header-tags">${[centuryTag,dating,...quick,...dimensions].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><button class="card-select ${shown?"visible":"hidden"}" title="${shown?"Hide marker":"Show marker"}" aria-label="Toggle marker">${shown?"◉":"○"}</button></div>
+  <div class="expand">${resultDetails(d)}<div class="actionrow"><button class="action primary" data-focus="${esc(d.id)}">Zoom on GIS</button><span class="action" style="font-size:10px;color:var(--muted)">${esc(d.id||"")}</span></div></div>
+ </article>`;
 }
-function popupHTML(d){return `<div class="map-popup"><b>${esc(d.name||"Untitled building")}</b></div>`}
+let lastResultsRenderStart=-1,lastResultsRenderEnd=-1;
+function renderResults(targetId=null,scrollOnly=false){
+ if(!scrollOnly){lastResultsRenderStart=-1;lastResultsRenderEnd=-1}
+ if(targetId!=null){const idx=filtered.findIndex(x=>String(x.id)===String(targetId));if(idx>=0)openedId=filtered[idx].id}
+ const panel=document.querySelector('.results-panel'),host=$("results");
+ if(!resultHeights.length||resultHeights.length!==filtered.length)resultHeights=filtered.map(()=>RESULT_ESTIMATE);
+ if(!scrollOnly)rebuildResultOffsets();
+ host.style.height=(resultOffsets[filtered.length]||0)+"px";
+ const scroll=panel?.scrollTop||0,start=Math.max(0,resultIndexAt(Math.max(0,scroll-RESULT_OVERSCAN*RESULT_ESTIMATE))-RESULT_OVERSCAN),end=Math.min(filtered.length,resultIndexAt(scroll+(panel?.clientHeight||700)+RESULT_OVERSCAN*RESULT_ESTIMATE)+RESULT_OVERSCAN+1);
+ if(scrollOnly&&start===lastResultsRenderStart&&end===lastResultsRenderEnd)return;
+ lastResultsRenderStart=start;lastResultsRenderEnd=end;
+ host.innerHTML=filtered.slice(start,end).map((d,j)=>resultCardHTML(d,start+j)).join("")||'<div style="padding:24px;color:var(--muted)">No matching records.</div>';
+ host.querySelectorAll('.card').forEach(card=>{
+  const d=filtered[Number(card.dataset.index)];
+  card.addEventListener('click',e=>{if(e.target.closest('button'))return;openResult(d.id)});
+  card.querySelector('.card-select')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleBuildingVisibility(d.id)});
+  card.querySelector('[data-focus]')?.addEventListener('click',e=>{e.stopPropagation();focusMap(d.id)});
+ });
+ requestAnimationFrame(()=>{
+  let changed=false;host.querySelectorAll('.card').forEach(card=>{const i=Number(card.dataset.index),h=Math.ceil(card.getBoundingClientRect().height)+8;if(Math.abs((resultHeights[i]||RESULT_ESTIMATE)-h)>2){resultHeights[i]=h;changed=true}});
+  if(changed){const before=panel?.scrollTop||0;rebuildResultOffsets();host.style.height=resultOffsets[filtered.length]+"px";host.querySelectorAll('.card').forEach(card=>{const i=Number(card.dataset.index);card.style.top=resultOffsets[i]+"px"});if(panel)panel.scrollTop=before}
+ });
+}
+function scheduleResultsRender(){if(resultRenderFrame)return;resultRenderFrame=requestAnimationFrame(()=>{resultRenderFrame=0;renderResults(null,true)})}
 
+let openResultRequest=0,resultsScrollFrame=0;
+function cancelResultsScroll(){
+ if(resultsScrollFrame){cancelAnimationFrame(resultsScrollFrame);resultsScrollFrame=0}
+}
+function animateResultsScroll(panel,targetTop,requestId){
+ if(!panel)return;
+ cancelResultsScroll();
+ const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ if(reduceMotion){panel.scrollTop=targetTop;renderResults(openedId);return}
+ const startTop=panel.scrollTop,startTime=performance.now(),duration=480;
+ const distance=targetTop-startTop;
+ if(Math.abs(distance)<2){panel.scrollTop=targetTop;renderResults(openedId);return}
+ const step=now=>{
+  if(requestId!==openResultRequest){resultsScrollFrame=0;return}
+  const t=Math.min(1,(now-startTime)/duration);
+  const eased=1-Math.pow(1-t,3);
+  panel.scrollTop=startTop+distance*eased;
+  scheduleResultsRender();
+  if(t<1)resultsScrollFrame=requestAnimationFrame(step);
+  else{resultsScrollFrame=0;panel.scrollTop=targetTop;renderResults(openedId)}
+ };
+ resultsScrollFrame=requestAnimationFrame(step);
+}
+async function measureResultPrefix(targetIndex,requestId){
+ const host=$("results"),width=host?.clientWidth||document.querySelector(".results-panel")?.clientWidth||450;
+ if(!host)return;
+ const measureHost=document.createElement("div");
+ measureHost.style.cssText=`position:absolute;left:-100000px;top:0;width:${width}px;visibility:hidden;pointer-events:none;contain:layout style;`;
+ measureHost.style.position="absolute";
+ document.body.appendChild(measureHost);
+ const batchSize=100;
+ try{
+  for(let first=0;first<targetIndex;first+=batchSize){
+   if(requestId!==openResultRequest)return;
+   const last=Math.min(targetIndex,first+batchSize);
+   measureHost.innerHTML=filtered.slice(first,last).map((d,j)=>resultCardHTML(d,first+j)).join("");
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   measureHost.querySelectorAll(".card").forEach(card=>{
+    const i=Number(card.dataset.index);
+    resultHeights[i]=Math.ceil(card.getBoundingClientRect().height)+8;
+   });
+   measureHost.innerHTML="";
+  }
+ } finally {measureHost.remove()}
+ if(requestId===openResultRequest)rebuildResultOffsets();
+}
+async function openResult(id){
+ cancelResultsScroll();
+ const requestId=++openResultRequest;
+ const idx=filtered.findIndex(x=>String(x.id)===String(id));if(idx<0)return;
+ const d=filtered[idx],panel=document.querySelector(".results-panel"),host=$("results");
+ openedId=d.id;
+ if(!resultHeights.length||resultHeights.length!==filtered.length)resultHeights=filtered.map(()=>RESULT_ESTIMATE);
+ // The virtual list cannot know the real heights of cards it has never rendered.
+ // Measure the preceding cards off-screen in batches before calculating the target offset.
+ await measureResultPrefix(idx,requestId);
+ if(requestId!==openResultRequest)return;
+ const panelTop=panel?.getBoundingClientRect().top||0;
+ const hostTop=host?host.getBoundingClientRect().top-panelTop+(panel?.scrollTop||0):0;
+ const stickyHeader=panel?.querySelector(".panelhead")?.offsetHeight||0;
+ const stickyToolbar=panel?.querySelector(".result-toolbar")?.offsetHeight||0;
+ const targetTop=Math.max(0,hostTop+resultOffsets[idx]-stickyHeader-stickyToolbar);
+ // Keep the measured target offset unchanged; animate only the final scroll movement.
+ animateResultsScroll(panel,targetTop,requestId);
+ requestAnimationFrame(()=>{
+  if(requestId!==openResultRequest)return;
+  const target=host?.querySelector(`.card[data-id="${CSS.escape(String(d.id))}"]`);
+  if(target){
+   const actual=Math.ceil(target.getBoundingClientRect().height)+8;
+   if(Math.abs((resultHeights[idx]||RESULT_ESTIMATE)-actual)>2){resultHeights[idx]=actual;rebuildResultOffsets();host.style.height=resultOffsets[filtered.length]+"px"}
+  }
+ });
+}
 function initMap(){
  if(gisMap)return gisMap;
  const el=$("map");if(!el||!window.L)return null;
@@ -263,28 +417,38 @@ function initMap(){
   osmLayer=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(gisMap);
   gisRenderer=L.canvas({padding:0.5});
   markerLayer=L.layerGroup().addTo(gisMap);
-  gisMap.on("zoomend",()=>{if(gisMap)requestAnimationFrame(()=>gisMap.invalidateSize({pan:false}));});
+  buildingLabelCanvas=document.createElement("canvas");
+  buildingLabelCanvas.className="building-label-canvas";
+  el.appendChild(buildingLabelCanvas);
+  buildingLabelCtx=buildingLabelCanvas.getContext("2d");
+  gisMap.on("zoomend moveend",()=>{if(gisMap)requestAnimationFrame(()=>gisMap.invalidateSize({pan:false}))});
+  gisMap.on("move zoom resize",scheduleBuildingLabels);
   return gisMap;
  }catch(e){console.error("GIS initialization failed",e);gisMap=null;return null}
 }
 function ensureMap(){if(!gisMap)initMap();if(gisMap&&!markerLayer)markerLayer=L.layerGroup().addTo(gisMap);return !!gisMap}
 function clearMarkers(){if(!ensureMap())return;markerLayer.clearLayers();markerCache.clear();markers=[]}
-function dateRank(d){
- const y=typeof d.year==="number"&&isFinite(d.year)?d.year:Infinity;
- const c=typeof d.century==="number"&&isFinite(d.century)?d.century:Infinity;
- return [y,c,String(d.id||"")];
-}
+function dateRank(d){const c=typeof d.century==="number"&&isFinite(d.century)?d.century:Infinity;const y=typeof d.year==="number"&&isFinite(d.year)?d.year:Infinity;return [c,y,String(d.id||"")]}
 function earlier(a,b){const x=dateRank(a),y=dateRank(b);return x[0]-y[0]||x[1]-y[1]||x[2].localeCompare(y[2])}
 function markerHTML(d){return `<div class="gis-marker" style="background:${colorForCentury(d.century)}"></div>`}
 function renderMarkers(){
  if(!ensureMap())return;
- const wanted=new Set(filtered.map(d=>String(d.id)));
- // Use a single Leaflet Canvas renderer. Thousands of HTML div markers are expensive during pan/zoom;
- // canvas keeps the same click/popup behavior with far fewer DOM nodes.
- markerCache.forEach((m,id)=>{if(!wanted.has(id)){markerLayer.removeLayer(m);markerCache.delete(id)}});
+ const filteredIds=new Set(filtered.map(d=>String(d.id)));
+ // Hidden markers are removed from the GIS layer, while their Results cards remain untouched.
+ // Close Leaflet overlays explicitly so an open building-name tooltip/popup cannot linger.
+ markerCache.forEach((m,id)=>{
+   if(!filteredIds.has(id)||hiddenBuildingIds.has(id)){
+     
+     if(markerLayer.hasLayer(m))markerLayer.removeLayer(m);
+     if(!filteredIds.has(id))markerCache.delete(id);
+   }
+ });
+ // Use one Leaflet Canvas renderer for the visible point markers.
  filtered.forEach(d=>{
+   const id=String(d.id);
+   if(hiddenBuildingIds.has(id))return;
    if(typeof d.lat!=="number"||!isFinite(d.lat)||typeof d.lon!=="number"||!isFinite(d.lon))return;
-   const id=String(d.id); let m=markerCache.get(id);
+   let m=markerCache.get(id);
    const fill=colorForCentury(d.century);
    if(!m){
      m=L.circleMarker([d.lat,d.lon],{
@@ -292,26 +456,95 @@ function renderMarkers(){
        renderer:gisRenderer,interactive:true
      });
      m._building=d;m._originalLatLng=L.latLng(d.lat,d.lon);
-     m.bindPopup(popupHTML(d),{minWidth:0,maxWidth:360,closeButton:false,autoPanPadding:[20,20]});
-     m.on("click",e=>{L.DomEvent.stop(e);openResult(m._building.id);m.openPopup()});
+     // Fixed names use Canvas. When fixed mode is OFF, show one hover label.
+     // Create the tooltip independently so Leaflet cannot auto-open it in fixed mode.
+     m._hoverTooltip=L.tooltip({
+       permanent:false,direction:"right",offset:[8,-9],opacity:1,
+       className:"map-label-tooltip",interactive:false,sticky:false
+     }).setContent(String(d.name||"Untitled building"));
+     m.on("mouseover",()=>{
+       if(!buildingNamesEnabled&&m._hoverTooltip){
+         m._hoverTooltip.setLatLng(m.getLatLng());
+         gisMap.openTooltip(m._hoverTooltip);
+       }
+     });
+     m.on("mouseout",()=>{if(m._hoverTooltip)gisMap.closeTooltip(m._hoverTooltip)});
+     m.on("click",e=>{L.DomEvent.stop(e);openResult(m._building.id)});
      markerCache.set(id,m);
    }else{
      m._building=d;m._originalLatLng=L.latLng(d.lat,d.lon);m.setLatLng([d.lat,d.lon]);
-     m.setStyle({radius:4,fillColor:fill});m.setPopupContent(popupHTML(d));
+     if(m._hoverTooltip)m._hoverTooltip.setContent(String(d.name||"Untitled building"));
+     m.setStyle({radius:4,fillColor:fill});
    }
    if(!markerLayer.hasLayer(m))markerLayer.addLayer(m);
  });
+ scheduleBuildingLabels();
  markers=[...markerCache.values()];
  // Canvas draw order: add/bring later buildings first and earliest buildings last,
  // so the earlier building is physically on top when screen positions overlap.
  markers.sort((a,b)=>earlier(b._building,a._building));
  markers.forEach(m=>m.bringToFront());
 }
+
+function scheduleBuildingLabels(){
+ if(!buildingNamesEnabled||!buildingLabelCanvas||buildingLabelFrame)return;
+ buildingLabelFrame=requestAnimationFrame(()=>{buildingLabelFrame=0;drawBuildingLabels()});
+}
+function drawBuildingLabels(){
+ if(!buildingLabelCanvas||!buildingLabelCtx||!gisMap)return;
+ const canvas=buildingLabelCanvas,ctx=buildingLabelCtx,rect=gisMap.getSize(),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(!buildingNamesEnabled){ctx.clearRect(0,0,canvas.width,canvas.height);return}
+ const w=Math.max(1,Math.round(rect.x*dpr)),h=Math.max(1,Math.round(rect.y*dpr));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas.style.width=rect.x+'px';canvas.style.height=rect.y+'px'}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.x,rect.y);
+ ctx.font='600 12px Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+ const center=gisMap.latLngToContainerPoint(gisMap.getCenter()),candidates=[];
+ for(const m of markers){
+  if(!markerLayer.hasLayer(m))continue;
+  const name=String(m._building?.name||'Untitled building').trim();if(!name)continue;
+  const pt=gisMap.latLngToContainerPoint(m.getLatLng());
+  if(pt.x< -30||pt.y< -24||pt.x>rect.x+30||pt.y>rect.y+24)continue;
+  const label=name.length>48?name.slice(0,47)+'…':name;
+  const width=Math.min(230,ctx.measureText(label).width),height=17,x=pt.x+8,y=pt.y-9;
+  if(x+width>rect.x-3||y-height/2<2||y+height/2>rect.y-2)continue;
+  candidates.push({label,x,y,width,height,priority:(pt.x-center.x)**2+(pt.y-center.y)**2,building:m._building});
+ }
+ // Draw nearest labels first; suppress any label whose text box would collide with one already drawn.
+ candidates.sort((a,b)=>a.priority-b.priority||earlier(a.building,b.building));
+ const occupied=[];ctx.lineJoin='round';ctx.lineWidth=3.2;ctx.strokeStyle='rgba(24,32,42,.94)';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+ let drawn=0;
+ for(const item of candidates){
+  if(drawn>=350)break;
+  const box={left:item.x-3,right:item.x+item.width+3,top:item.y-item.height/2-2,bottom:item.y+item.height/2+2};
+  if(occupied.some(b=>box.left<b.right+3&&box.right>b.left-3&&box.top<b.bottom+3&&box.bottom>b.top-3))continue;
+  occupied.push(box);ctx.strokeText(item.label,item.x,item.y,230);ctx.fillText(item.label,item.x,item.y,230);drawn++;
+ }
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+}
+function setBuildingNames(on){
+ buildingNamesEnabled=!!on;
+ const btn=$('buildingNamesBtn');
+ btn.classList.toggle('active',buildingNamesEnabled);
+ btn.setAttribute('aria-pressed',String(buildingNamesEnabled));
+ btn.title=buildingNamesEnabled?'Hide all building names':'Show all building names';
+ btn.setAttribute('aria-label',btn.title);
+
+ if(buildingNamesEnabled){
+   // Close any hover label before fixed Canvas labels are drawn.
+   if(gisMap)gisMap.closeTooltip();
+   scheduleBuildingLabels();
+ }else if(buildingLabelCtx&&buildingLabelCanvas){
+   buildingLabelCtx.clearRect(0,0,buildingLabelCanvas.width,buildingLabelCanvas.height);
+ }
+}
+$('buildingNamesBtn').onclick=()=>setBuildingNames(!buildingNamesEnabled);
+
+$('resultShowAll').onclick=()=>setVisibleFor(filtered,true);$('resultHideAll').onclick=()=>setVisibleFor(filtered,false);
 function focusMap(id){
  if(!ensureMap())return;
  const d=EXPLORER.find(x=>String(x.id)===String(id));if(!d||typeof d.lat!=="number"||typeof d.lon!=="number")return;
  gisMap.setView([d.lat,d.lon],Math.max(gisMap.getZoom(),12),{animate:true});
- const m=markers.find(x=>String(x._building.id)===String(id));if(m){m.bringToFront();m.setPopupContent(popupHTML(d));setTimeout(()=>m.openPopup(),180)}
+ const m=markers.find(x=>String(x._building.id)===String(id));if(m)m.bringToFront();
 }
 function useGoogle(){if(!ensureMap())return;if(!googleLayer)googleLayer=L.tileLayer("https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",{maxZoom:20,attribution:"© Google"});if(!gisMap.hasLayer(googleLayer))googleLayer.addTo(gisMap);if(gisMap.hasLayer(osmLayer))gisMap.removeLayer(osmLayer);activeMap="google";$("googleBtn").classList.add("active");$("osmBtn").classList.remove("active");setTimeout(()=>gisMap.invalidateSize({pan:false}),50)}
 function useOSM(){if(!ensureMap())return;if(gisMap.hasLayer(googleLayer))gisMap.removeLayer(googleLayer);if(!gisMap.hasLayer(osmLayer))osmLayer.addTo(gisMap);activeMap="osm";$("osmBtn").classList.add("active");$("googleBtn").classList.remove("active");setTimeout(()=>gisMap.invalidateSize({pan:false}),50)}
@@ -326,6 +559,7 @@ $("toggleFilters").onclick=()=>setFiltersHidden(!$("explorer").classList.contain
 $("showFilters").onclick=()=>setFiltersHidden(false);
 
 $("themeBtn").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("themeBtn").textContent=dark?"☀ Light":"☾ Dark";localStorage.setItem("theme",dark?"dark":"light")};if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";$("themeBtn").textContent="☀ Light"}
+document.querySelector(".results-panel")?.addEventListener("scroll",scheduleResultsRender,{passive:true});
 let applyTimer=null;const scheduleApply=()=>{clearTimeout(applyTimer);applyTimer=setTimeout(apply,90)};["q","religionInput","centuryMin","centuryMax","yearMin","yearMax","eraInput","eavesMin","eavesMax","baysMin","baysMax","floorsMin","floorsMax","jumpMin","jumpMax","lengthMin","lengthMax","heightMin","heightMax"].forEach(id=>$(id).addEventListener("input",scheduleApply));
 $("clear").onclick=()=>{for(const k of Object.keys(F)){F[k].clear();FM[k]="include"}["q","religionInput","centuryMin","centuryMax","yearMin","yearMax","eraInput","eavesMin","eavesMax","baysMin","baysMax","floorsMin","floorsMax","jumpMin","jumpMax","lengthMin","lengthMax","heightMin","heightMax"].forEach(id=>$(id).value="");openedId=null;apply()};
 
@@ -376,10 +610,12 @@ document.addEventListener("mouseup",()=>resizing=null);
 initMap();
 async function boot(){
  try{
-  const r=await fetch("data.json?build=1.6",{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status} loading data.json`);
+  const r=await fetch("data.json?build=2.9",{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status} loading data.json`);
   const d=await r.json();if(!Array.isArray(d))throw new Error("data.json is not an array");DATA=d;
-  DATA.forEach(x=>{x.floors=numericValue(x,"floors","樓層數");x.jumps=numericValue(x,"jumps","出跳");x.length=numericValue(x,"length","長");x.height=numericValue(x,"height","高");x._searchText=Object.values(x.raw||{}).join(" ").toLowerCase()});
+  DATA.forEach(x=>{x.dating_assessment=x.raw?.["年代斷定"]??x.dating_assessment??null;x.floors=numericValue(x,"floors","樓層數");x.jumps=numericValue(x,"jumps","出跳");x.length=numericValue(x,"length","長");x.height=numericValue(x,"height","高");x._searchText=Object.values(x.raw||{}).join(" ").toLowerCase()});
   EXPLORER=DATA.filter(x=>typeof x.lat==="number"&&isFinite(x.lat)&&typeof x.lon==="number"&&isFinite(x.lon));
+  // Default to Show all on every fresh website entry, regardless of prior-session visibility choices.
+  hiddenBuildingIds.clear();saveVisibility();
   $("recordCount").textContent=EXPLORER.length.toLocaleString()+" mapped / "+DATA.length.toLocaleString()+" total";
   renderCenturyLegend();apply();$("loadingState")?.classList.add("hidden");requestAnimationFrame(()=>gisMap?.invalidateSize({pan:false}));
  }catch(err){console.error(err);$("loadingState")?.classList.add("hidden");alert("無法載入 data.json。請確認目前資料夾同時有 index.html 與 data.json，並在該資料夾執行 python -m http.server 8000。\n\n"+err.message)}
