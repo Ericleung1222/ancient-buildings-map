@@ -17,6 +17,9 @@ button,input{font:inherit}button{cursor:pointer}.top{height:64px;background:var(
 .panel-toggle{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:7px;padding:5px 8px;font-size:10px}.panel-toggle:hover{color:var(--text)}
 .kicker{font-size:10px;letter-spacing:.15em;color:var(--muted);font-weight:750}.count{color:var(--muted);font-variant-numeric:tabular-nums}.section{padding:15px 16px;border-bottom:1px solid var(--line)}.section h3{font-size:10px;color:var(--muted);letter-spacing:.13em;margin:0 0 10px}
 input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 9px;outline:0}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+/* Hide number-input spinner arrows only in the DIMENSIONS filter fields. */
+.dimensions-section input[type="number"]::-webkit-inner-spin-button,.dimensions-section input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dimensions-section input[type="number"]{-moz-appearance:textfield;appearance:textfield}
 .search{position:relative}.search:before{content:"⌕";position:absolute;left:10px;top:7px;color:var(--muted);font-size:15px}.search input{width:100%;padding-left:29px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:18px;padding:5px 9px;font-size:11px}.chip.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent)}
 details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:hidden}summary{padding:8px 10px;background:var(--surface2);cursor:pointer;font-weight:650;font-size:11px}.inside{padding:9px}
@@ -27,7 +30,7 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 .result-section{margin-top:13px}.result-section:first-child{margin-top:0}.result-section-title{font-size:9px;letter-spacing:.13em;color:var(--muted);font-weight:800;margin:0 0 7px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.result-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.result-grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}.result-value{background:var(--surface2);padding:8px 9px;border-radius:7px;min-width:0}.result-value b{display:block;color:var(--muted);font-size:9px;letter-spacing:.05em;margin-bottom:3px}.result-value span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.result-value.wide{grid-column:1/-1}.result-value.wide span{white-space:normal;overflow:visible;overflow-wrap:anywhere}.result-location .result-value{background:transparent;border:1px solid var(--line)}.result-header-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.result-header-tags .tag{background:var(--surface2)}.result-empty{color:var(--muted);font-size:11px;padding:3px 0}
 
 .actionrow{display:flex;gap:7px;margin-top:10px}.action{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:7px;padding:6px 9px;font-size:11px}.action.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.mapwrap{position:relative;min-width:0}.map{height:100%;width:100%}.maptools{position:absolute;z-index:1000;top:12px;left:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:5px;display:flex;gap:4px}.maptools button{border:0;background:transparent;color:var(--muted);border-radius:7px;padding:7px 9px;font-size:10px}.maptools button.active{background:var(--surface2);color:var(--text)}.maptools .show-results{display:none}.results-hidden .maptools .show-results{display:block}.layout.filters-hidden{grid-template-columns:0 var(--results,450px) minmax(0,1fr)}.filters-hidden-state #resize1{display:none}.layout.filters-hidden .filters-panel{visibility:hidden;overflow:hidden;pointer-events:none;background:transparent;border:0}.layout.filters-hidden #resize1{display:none}.layout.filters-hidden .filters-panel{border-right:0}.layout.results-hidden .results-panel{border-right:0}.layout.filters-hidden.results-hidden{grid-template-columns:0 0 minmax(0,1fr)}.maptools .show-filters{display:none}.filters-hidden .maptools .show-filters{display:block}.gis-marker{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.35);}
+.mapwrap{position:relative;min-width:0}.map{height:100%;width:100%}.maptools{position:absolute;z-index:1000;top:12px;left:auto;right:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:5px;display:flex;gap:4px}.maptools button{border:0;background:transparent;color:var(--muted);border-radius:7px;padding:7px 9px;font-size:10px}.maptools button.active{background:var(--surface2);color:var(--text)}.maptools .show-results{display:none}.results-hidden .maptools .show-results{display:block}.layout.filters-hidden{grid-template-columns:0 var(--results,450px) minmax(0,1fr)}.filters-hidden-state #resize1{display:none}.layout.filters-hidden .filters-panel{visibility:hidden;overflow:hidden;pointer-events:none;background:transparent;border:0}.layout.filters-hidden #resize1{display:none}.layout.filters-hidden .filters-panel{border-right:0}.layout.results-hidden .results-panel{border-right:0}.layout.filters-hidden.results-hidden{grid-template-columns:0 0 minmax(0,1fr)}.maptools .show-filters{display:none}.filters-hidden .maptools .show-filters{display:block}.gis-marker{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.35);}
 .legend{position:absolute;z-index:1000;right:12px;bottom:12px;width:175px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:10px}.legend h4{margin:0 0 8px;font-size:10px;letter-spacing:.1em}.gradient{height:10px;border-radius:5px;background:linear-gradient(90deg,#aaacb1 0%,#5d4037 8%,#8d6e63 12%,#c65a18 20%,#d32f2f 28%,#ef5350 32%,#7b1fa2 40%,#ab47bc 44%,#30409f 48%,#5c6bc0 52%,#1976d2 56%,#42a5f5 60%,#00796b 64%,#26a69a 68%,#388e3c 72%,#66bb6a 76%,#fbc02d 80%,#fff176 84%,#f57c00 88%,#ffb13b 91%,#fc3d9c 95%,#ffa7d3 97%,#f082d6 98.5%,#ffddf7 100%)}.legendscale{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:4px}.legend-bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 9px;margin-top:7px;max-height:260px;overflow:auto}.legend-bin{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}.legend-bin i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
 /* Dedicated Leaflet panes make the earliest building at a shared coordinate physically above later buildings. */
 .map-popup{width:max-content;min-width:0;max-width:360px;text-align:center}.map-popup b{display:block;font-size:13px;line-height:1.35;white-space:normal;text-align:center;overflow-wrap:anywhere}.map-popup .small{font-size:10px;color:#667085;margin-top:3px}
@@ -57,6 +60,7 @@ details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radiu
 .action{border-radius:999px;padding:8px 12px}.action.primary{background:var(--accent)}
 .maptools{padding:7px;gap:5px;flex-wrap:wrap;max-width:calc(100% - 24px)}.maptools button{border-radius:999px;padding:8px 11px;font-size:11px}
 .legend{border-radius:16px;padding:13px}.panel-toggle{border-radius:999px;padding:7px 12px}
+.legend{padding:8px;width:175px}.legend.collapsed{width:150px;padding:6px;border:0;background:transparent;box-shadow:none;backdrop-filter:none}.legend-toggle{display:block;width:100%;border:0;padding:0;background:transparent;cursor:pointer;text-align:left}.legend-toggle .gradient{height:12px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.28)}.legend.collapsed .legend-content{display:none}.legend:not(.collapsed) .legend-toggle{margin-bottom:9px}.legend:not(.collapsed) .legend-toggle .gradient{height:10px}
 .result-toolbar{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);position:sticky;top:58px;background:var(--surface);z-index:4}
 .result-toolbar button,.maptools button{font-weight:600}
 .result-toolbar button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:7px 11px;font-size:10px}
@@ -121,7 +125,7 @@ details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radiu
 </div>
 
 <div class="section"><div class="section-title"><h3>規模</h3><span data-mode-slot="scale"></span></div><div class="chips" id="scaleChips"></div></div>
-<div class="section"><h3>DIMENSIONS</h3>
+<div class="section dimensions-section"><h3>DIMENSIONS</h3>
 <div class="row"><input id="eavesMin" type="number" step="1" placeholder="出檐數 ≥"><input id="eavesMax" type="number" step="1" placeholder="出檐數 ≤"></div>
 <div style="height:7px"></div><div class="row"><input id="baysMin" type="number" step="1" placeholder="開間數 ≥"><input id="baysMax" type="number" step="1" placeholder="開間數 ≤"></div>
 <div style="height:7px"></div><div class="row"><input id="floorsMin" type="number" step="1" placeholder="樓層數 ≥"><input id="floorsMax" type="number" step="1" placeholder="樓層數 ≤"></div>
@@ -138,7 +142,7 @@ details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radiu
 
 <section class="mapwrap"><div id="map" class="map"></div>
 <div class="maptools"><button id="osmBtn" class="active">OpenStreetMap</button><button id="googleBtn">Google Satellite</button><button id="buildingNamesBtn" title="Show all building names" aria-label="Show all building names" aria-pressed="false">Names</button><button id="showResults" class="show-results">Show Results</button><button id="showFilters" class="show-filters">Show Filters</button></div>
-<div class="legend"><h4>CENTURY · 0.5-CENTURY BINS</h4><div class="gradient"></div><div id="legendBins" class="legend-bins"></div><div style="font-size:9px;color:var(--muted);margin-top:6px">Each color represents one half-century; buildings without half-century data are shown in black.</div></div>
+<div class="legend collapsed" id="centuryLegend"><button class="legend-toggle" id="legendToggle" type="button" aria-label="Expand century legend" aria-expanded="false"><div class="gradient"></div></button><div class="legend-content"><h4>CENTURY · 0.5-CENTURY BINS</h4><div id="legendBins" class="legend-bins"></div><div style="font-size:9px;color:var(--muted);margin-top:6px">Black=no data</div></div></div>
 </section>
 </main>
 
@@ -154,7 +158,7 @@ details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radiu
 <script>
 const APP_VERSION="V2.9";
 let DATA=[],EXPLORER=[],filtered=[],gisMap=null,osmLayer=null,googleLayer=null,markerLayer=null,markers=[],markerCache=new Map(),openedId=null,activeMap="osm";
-let buildingNamesEnabled=false,buildingLabelCanvas=null,buildingLabelCtx=null,buildingLabelFrame=0;
+let buildingNamesEnabled=false,buildingLabelCanvas=null,buildingLabelCtx=null,buildingLabelFrame=0,selectedMapLabelId=null,selectedMapTooltip=null;
 const F={plate:new Set(),country:new Set(),region:new Set(),regime:new Set(),function_main:new Set(),site_function:new Set(),building_role:new Set(),type_main:new Set(),type_sub:new Set(),roof_type:new Set(),material:new Set(),structure:new Set(),scale:new Set()};
 const FM=Object.fromEntries(Object.keys(F).map(k=>[k,"include"]));
 const $=id=>document.getElementById(id);
@@ -301,18 +305,15 @@ function rebuildResultOffsets(){
 }
 function resultIndexAt(y){let lo=0,hi=filtered.length;while(lo<hi){const mid=(lo+hi)>>1;if(resultOffsets[mid+1]<y)lo=mid+1;else hi=mid}return Math.min(lo,Math.max(0,filtered.length-1))}
 function resultCardHTML(d,i){
- const centuryTag=d.century!=null?`C${esc(d.century)}`:"No century data";
- const dating=d.dating_assessment?`Dating: ${esc(d.dating_assessment)}`:"";
- const quick=[d.country,d.function_main,d.type_main,d.roof_type].filter(Boolean);
- const dimensions=[numericValue(d,"floors","樓層數")!=null?`Floors ${esc(numericValue(d,"floors","樓層數"))}`:"",d.bays!=null&&d.bays!==""?`Bays ${esc(d.bays)}`:"",d.eaves!=null&&d.eaves!==""?`Eaves ${esc(d.eaves)}`:""].filter(Boolean);
  const shown=!hiddenBuildingIds.has(String(d.id));
  return `<article class="card ${openedId===d.id?"open":""}" data-id="${esc(d.id)}" data-index="${i}" style="top:${resultOffsets[i]}px">
-  <div class="cardhead"><span class="marker-dot" style="background:${colorForCentury(d.century)}"></span><div><div class="title">${esc(d.name||"Untitled building")}</div><div class="result-header-tags">${[centuryTag,dating,...quick,...dimensions].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><button class="card-select ${shown?"visible":"hidden"}" title="${shown?"Hide marker":"Show marker"}" aria-label="Toggle marker">${shown?"◉":"○"}</button></div>
+  <div class="cardhead"><span class="marker-dot" style="background:${colorForCentury(d.century)}"></span><div><div class="title">${esc(d.name||"Untitled building")}</div></div><button class="card-select ${shown?"visible":"hidden"}" title="${shown?"Hide marker":"Show marker"}" aria-label="Toggle marker">${shown?"◉":"○"}</button></div>
   <div class="expand">${resultDetails(d)}<div class="actionrow"><button class="action primary" data-focus="${esc(d.id)}">Zoom on GIS</button><span class="action" style="font-size:10px;color:var(--muted)">${esc(d.id||"")}</span></div></div>
  </article>`;
 }
 let lastResultsRenderStart=-1,lastResultsRenderEnd=-1;
 function renderResults(targetId=null,scrollOnly=false){
+ syncSelectedBuildingLabel();
  if(!scrollOnly){lastResultsRenderStart=-1;lastResultsRenderEnd=-1}
  if(targetId!=null){const idx=filtered.findIndex(x=>String(x.id)===String(targetId));if(idx>=0)openedId=filtered[idx].id}
  const panel=document.querySelector('.results-panel'),host=$("results");
@@ -326,6 +327,14 @@ function renderResults(targetId=null,scrollOnly=false){
  host.querySelectorAll('.card').forEach(card=>{
   const d=filtered[Number(card.dataset.index)];
   card.addEventListener('click',e=>{if(e.target.closest('button'))return;openResult(d.id)});
+  // Double-click anywhere in the card's non-interactive surface to close it.
+  // Detail fields, grid cells and their whitespace are valid close targets too.
+  card.addEventListener('dblclick',e=>{
+   if(e.target.closest('button,input,select,textarea,a,[data-focus]'))return;
+   if(String(openedId)!==String(d.id))return;
+   e.preventDefault();e.stopPropagation();
+   cancelResultsScroll();openResultRequest++;openedId=null;renderResults();
+  });
   card.querySelector('.card-select')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleBuildingVisibility(d.id)});
   card.querySelector('[data-focus]')?.addEventListener('click',e=>{e.stopPropagation();focusMap(d.id)});
  });
@@ -419,10 +428,20 @@ function initMap(){
   markerLayer=L.layerGroup().addTo(gisMap);
   buildingLabelCanvas=document.createElement("canvas");
   buildingLabelCanvas.className="building-label-canvas";
+  buildingLabelCanvas.style.position="absolute";buildingLabelCanvas.style.inset="0";buildingLabelCanvas.style.zIndex="650";buildingLabelCanvas.style.pointerEvents="none";
   el.appendChild(buildingLabelCanvas);
   buildingLabelCtx=buildingLabelCanvas.getContext("2d");
   gisMap.on("zoomend moveend",()=>{if(gisMap)requestAnimationFrame(()=>gisMap.invalidateSize({pan:false}))});
   gisMap.on("move zoom resize",scheduleBuildingLabels);
+  if(window.ResizeObserver){
+   const labelResizeObserver=new ResizeObserver(()=>{
+    if(buildingNamesEnabled){
+     gisMap.invalidateSize({pan:false,debounceMoveend:false});
+     requestAnimationFrame(()=>drawBuildingLabels());
+    }
+   });
+   labelResizeObserver.observe(el);
+  }
   return gisMap;
  }catch(e){console.error("GIS initialization failed",e);gisMap=null;return null}
 }
@@ -431,6 +450,24 @@ function clearMarkers(){if(!ensureMap())return;markerLayer.clearLayers();markerC
 function dateRank(d){const c=typeof d.century==="number"&&isFinite(d.century)?d.century:Infinity;const y=typeof d.year==="number"&&isFinite(d.year)?d.year:Infinity;return [c,y,String(d.id||"")]}
 function earlier(a,b){const x=dateRank(a),y=dateRank(b);return x[0]-y[0]||x[1]-y[1]||x[2].localeCompare(y[2])}
 function markerHTML(d){return `<div class="gis-marker" style="background:${colorForCentury(d.century)}"></div>`}
+function showSelectedBuildingLabel(marker){
+ if(!gisMap||!marker)return;
+ if(selectedMapTooltip&&gisMap.hasLayer(selectedMapTooltip))gisMap.removeLayer(selectedMapTooltip);
+ selectedMapLabelId=String(marker._building.id);
+ const point=gisMap.latLngToContainerPoint(marker.getLatLng()),size=gisMap.getSize();
+ const direction=point.x>size.x*.68?'left':point.x<size.x*.32?'right':(point.y<size.y/2?'bottom':'top');
+ selectedMapTooltip=L.tooltip({
+  permanent:false,direction,offset:direction==='left'?[-8,0]:direction==='right'?[8,0]:[0,direction==='top'?-8:8],
+  opacity:1,className:'map-label-tooltip',interactive:false,sticky:false
+ }).setLatLng(marker.getLatLng()).setContent(String(marker._building?.name||'Untitled building'));
+ gisMap.openTooltip(selectedMapTooltip);
+}
+function syncSelectedBuildingLabel(){
+ if(selectedMapLabelId!==null&&String(openedId)!==String(selectedMapLabelId)){
+  if(gisMap&&selectedMapTooltip&&gisMap.hasLayer(selectedMapTooltip))gisMap.removeLayer(selectedMapTooltip);
+  selectedMapTooltip=null;selectedMapLabelId=null;
+ }
+}
 function renderMarkers(){
  if(!ensureMap())return;
  const filteredIds=new Set(filtered.map(d=>String(d.id)));
@@ -468,8 +505,8 @@ function renderMarkers(){
          gisMap.openTooltip(m._hoverTooltip);
        }
      });
-     m.on("mouseout",()=>{if(m._hoverTooltip)gisMap.closeTooltip(m._hoverTooltip)});
-     m.on("click",e=>{L.DomEvent.stop(e);openResult(m._building.id)});
+     m.on("mouseout",()=>{if(m._hoverTooltip&&gisMap.hasLayer(m._hoverTooltip))gisMap.removeLayer(m._hoverTooltip)});
+     m.on("click",e=>{L.DomEvent.stop(e);if(!buildingNamesEnabled)showSelectedBuildingLabel(m);openResult(m._building.id)});
      markerCache.set(id,m);
    }else{
      m._building=d;m._originalLatLng=L.latLng(d.lat,d.lon);m.setLatLng([d.lat,d.lon]);
@@ -484,11 +521,16 @@ function renderMarkers(){
  // so the earlier building is physically on top when screen positions overlap.
  markers.sort((a,b)=>earlier(b._building,a._building));
  markers.forEach(m=>m.bringToFront());
+ if(buildingNamesEnabled)requestAnimationFrame(()=>drawBuildingLabels());
 }
 
 function scheduleBuildingLabels(){
  if(!buildingNamesEnabled||!buildingLabelCanvas||buildingLabelFrame)return;
- buildingLabelFrame=requestAnimationFrame(()=>{buildingLabelFrame=0;drawBuildingLabels()});
+ buildingLabelFrame=requestAnimationFrame(()=>{
+  buildingLabelFrame=0;
+  if(!gisMap||!buildingNamesEnabled)return;
+  drawBuildingLabels();
+ });
 }
 function drawBuildingLabels(){
  if(!buildingLabelCanvas||!buildingLabelCtx||!gisMap)return;
@@ -505,24 +547,38 @@ function drawBuildingLabels(){
   const pt=gisMap.latLngToContainerPoint(m.getLatLng());
   if(pt.x< -30||pt.y< -24||pt.x>rect.x+30||pt.y>rect.y+24)continue;
   const label=name.length>48?name.slice(0,47)+'…':name;
-  const width=Math.min(230,ctx.measureText(label).width),height=17,x=pt.x+8,y=pt.y-9;
-  if(x+width>rect.x-3||y-height/2<2||y+height/2>rect.y-2)continue;
-  candidates.push({label,x,y,width,height,priority:(pt.x-center.x)**2+(pt.y-center.y)**2,building:m._building});
+  const width=Math.min(230,ctx.measureText(label).width),height=17;
+  candidates.push({label,pt,width,height,priority:(pt.x-center.x)**2+(pt.y-center.y)**2,building:m._building});
  }
- // Draw nearest labels first; suppress any label whose text box would collide with one already drawn.
+ // Try eight surrounding positions; choose the nearest clear position that fits the viewport.
  candidates.sort((a,b)=>a.priority-b.priority||earlier(a.building,b.building));
  const occupied=[];ctx.lineJoin='round';ctx.lineWidth=3.2;ctx.strokeStyle='rgba(24,32,42,.94)';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+ const placements=[{dx:9,dy:-10,align:'left'},{dx:-9,dy:-10,align:'right'},{dx:0,dy:-17,align:'center'},{dx:0,dy:17,align:'center'},{dx:9,dy:13,align:'left'},{dx:-9,dy:13,align:'right'},{dx:15,dy:0,align:'left'},{dx:-15,dy:0,align:'right'}];
  let drawn=0;
  for(const item of candidates){
   if(drawn>=350)break;
-  const box={left:item.x-3,right:item.x+item.width+3,top:item.y-item.height/2-2,bottom:item.y+item.height/2+2};
-  if(occupied.some(b=>box.left<b.right+3&&box.right>b.left-3&&box.top<b.bottom+3&&box.bottom>b.top-3))continue;
-  occupied.push(box);ctx.strokeText(item.label,item.x,item.y,230);ctx.fillText(item.label,item.x,item.y,230);drawn++;
+  let chosen=null,bestOverlap=Infinity;
+  for(const pos of placements){
+   const x=item.pt.x+pos.dx,y=item.pt.y+pos.dy;
+   const left=pos.align==='left'?x:pos.align==='right'?x-item.width:x-item.width/2;
+   const box={left:left-3,right:left+item.width+3,top:y-item.height/2-2,bottom:y+item.height/2+2};
+   if(box.left<2||box.right>rect.x-2||box.top<2||box.bottom>rect.y-2)continue;
+   const overlap=occupied.reduce((sum,b)=>sum+(box.left<b.right+3&&box.right>b.left-3&&box.top<b.bottom+3&&box.bottom>b.top-3?1:0),0);
+   if(overlap<bestOverlap){bestOverlap=overlap;chosen={x,y,align:pos.align,box};if(overlap===0)break;}
+  }
+  if(!chosen)continue;
+  occupied.push(chosen.box);ctx.textAlign=chosen.align;ctx.strokeText(item.label,chosen.x,chosen.y,230);ctx.fillText(item.label,chosen.x,chosen.y,230);drawn++;
  }
+ ctx.textAlign='left';
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 }
 function setBuildingNames(on){
  buildingNamesEnabled=!!on;
+ // In fixed Names mode, do not leave or create an additional click-triggered name tooltip.
+ if(buildingNamesEnabled&&selectedMapTooltip){
+  if(gisMap&&gisMap.hasLayer(selectedMapTooltip))gisMap.removeLayer(selectedMapTooltip);
+  selectedMapTooltip=null;selectedMapLabelId=null;
+ }
  const btn=$('buildingNamesBtn');
  btn.classList.toggle('active',buildingNamesEnabled);
  btn.setAttribute('aria-pressed',String(buildingNamesEnabled));
@@ -530,10 +586,21 @@ function setBuildingNames(on){
  btn.setAttribute('aria-label',btn.title);
 
  if(buildingNamesEnabled){
-   // Close any hover label before fixed Canvas labels are drawn.
-   if(gisMap)gisMap.closeTooltip();
-   scheduleBuildingLabels();
+   // Leaflet can retain a stale size after panels/layout change. Refresh it before
+   // measuring canvas dimensions, then paint after the browser has committed layout.
+   const paint=()=>{
+    if(!buildingNamesEnabled||!gisMap||!buildingLabelCanvas)return;
+    gisMap.invalidateSize({pan:false,debounceMoveend:false});
+    const size=gisMap.getSize();
+    if(size.x<=0||size.y<=0){requestAnimationFrame(paint);return;}
+    drawBuildingLabels();
+   };
+   if(gisMap)gisMap.invalidateSize({pan:false,debounceMoveend:false});
+   requestAnimationFrame(()=>requestAnimationFrame(paint));
+   setTimeout(paint,100);
+   setTimeout(paint,300);
  }else if(buildingLabelCtx&&buildingLabelCanvas){
+   if(buildingLabelFrame){cancelAnimationFrame(buildingLabelFrame);buildingLabelFrame=0;}
    buildingLabelCtx.clearRect(0,0,buildingLabelCanvas.width,buildingLabelCanvas.height);
  }
 }
@@ -551,6 +618,7 @@ function useOSM(){if(!ensureMap())return;if(gisMap.hasLayer(googleLayer))gisMap.
 $("osmBtn").onclick=useOSM;$("googleBtn").onclick=useGoogle;
 
 function renderCenturyLegend(){const el=$("legendBins");if(!el)return;el.innerHTML=Object.keys(CENTURY_COLORS).map(Number).sort((a,b)=>a-b).map(k=>`<div class="legend-bin"><i style="background:${CENTURY_COLORS[k]}"></i><span>${k.toFixed(1)}</span></div>`).join("")}
+$("legendToggle").onclick=()=>{const legend=$("centuryLegend"),expanded=legend.classList.toggle("collapsed")===false;$("legendToggle").setAttribute("aria-expanded",String(expanded));$("legendToggle").setAttribute("aria-label",expanded?"Collapse century legend":"Expand century legend")};
 function setResultsHidden(hidden){$("explorer").classList.toggle("results-hidden",hidden);$("toggleResults").textContent=hidden?"Show":"Hide";requestAnimationFrame(()=>requestAnimationFrame(()=>gisMap?.invalidateSize({pan:false})));}
 function setFiltersHidden(hidden){$("explorer").classList.toggle("filters-hidden",hidden);document.body.classList.toggle("filters-hidden-state",hidden);requestAnimationFrame(()=>requestAnimationFrame(()=>gisMap?.invalidateSize({pan:false})))}
 $("toggleResults").onclick=()=>setResultsHidden(!$("explorer").classList.contains("results-hidden"));
